@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Assign2testBookReviewsApplication {
+public class BookReviewsApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Assign2testBookReviewsApplication.class, args);
+		SpringApplication.run(BookReviewsApplication.class, args);
 	}
 
 }

@@ -18,6 +18,7 @@ public class Review {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private int bookId;
+	private int rating;
 	private String review;
 
 }
