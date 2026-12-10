@@ -9,13 +9,22 @@
 	</head>
 	<body>
 		<header>
-			<h1></h1>
+			<h1>Book Form</h1>
 			<nav>
+				<a th:href="@{/}">Home Page</a>
+				<a th:href="@{/login}">Login Page</a>
 			</nav>
 		</header>
 		
 		<main>
-
+			<h2>Add Book</h2>
+			<form th:action="@{/saveBook}" th:object="${book}" method="POST">
+				<input type="hidden" th:field="*{id}">
+				<br>Title: <input type="text" th:field="*{title}">
+				<br>Author(s): <input type="text" th:field="*{authors}">
+				<br><input type="submit" value="Save Book">
+				<a th:href="@{/books}" class="button">Cancel and Return to Books List</a>
+			</form>
 		</main>
 		
 		<footer>

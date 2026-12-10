@@ -6,16 +6,34 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="author" content="Group 1 - Alan, Nicholas, Ke Xin (Christina)">
         <link rel="stylesheet" href="/css/main.css">
+        <script th:src="@{/js/bookscript.js}"></script>
 	</head>
 	<body>
 		<header>
-			<h1></h1>
+			<h1>Books</h1>
 			<nav>
+				<a th:href="@{/}">Home Page</a>
+				<a th:href="@{/login}">Login Page</a>
 			</nav>
 		</header>
 		
 		<main>
-
+			<h2>List of All Books</h2>
+			<div th:if="${books.isEmpty()}">No books found.</div>
+			<div>
+				<a th:href="@{/addBook}">Add Book</a>
+			</div>
+			<ul>
+				<li th:each="b:${books}">
+					<a href="#"
+						th:onclick="'getBook('+${b.id}+')'"
+						th:text="${b.title}"></a>
+					(<a th:href="@{'/bookReviews' + ${b.id}">Reviews</a>)
+				</li>
+			</ul>
+			
+			<hr>
+			<div th:id="bookdetails"></div>
 		</main>
 		
 		<footer>

@@ -41,7 +41,11 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/").permitAll() // index is not authenticated
+				.requestMatchers("/").permitAll()
+				.requestMatchers("/books").permitAll()
+				.requestMatchers("/reviews").permitAll()
+				.requestMatchers("/reviewform").permitAll()
+				.requestMatchers("/css/**", "/images/**", "/js/**").permitAll()
 				.requestMatchers(PathRequest.toH2Console()).permitAll()
 				.anyRequest().authenticated())
 				.httpBasic(Customizer.withDefaults())
