@@ -1,6 +1,5 @@
 package com.enterprise.java.security;
 
-import org.springframework.boot.security.autoconfigure.web.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -44,9 +43,9 @@ public class SecurityConfig {
 				.requestMatchers("/").permitAll()
 				.requestMatchers("/books").permitAll()
 				.requestMatchers("/reviews").permitAll()
+				.requestMatchers("/bookReviews/*").permitAll()
 				.requestMatchers("/reviewform").permitAll()
 				.requestMatchers("/css/**", "/images/**", "/js/**").permitAll()
-				.requestMatchers(PathRequest.toH2Console()).permitAll()
 				.anyRequest().authenticated())
 				.httpBasic(Customizer.withDefaults())
 				.formLogin(Customizer.withDefaults());

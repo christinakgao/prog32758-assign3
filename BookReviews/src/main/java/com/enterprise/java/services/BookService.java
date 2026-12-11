@@ -20,7 +20,7 @@ public class BookService {
 	}
 	
 	public List<Book> getAllBooks() {
-		return (List<Book>)bookRepository.findAll();
+		return bookRepository.findAll();
 	}
 	
 	public Optional<Book> getBook(int id) {
