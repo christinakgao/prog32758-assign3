@@ -40,11 +40,15 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(auth -> auth
+				.requestMatchers("/api/reviews").permitAll() //Checking review via API
+				.requestMatchers("/showReviews/**").permitAll() //Testing reviews by bookId
 				.requestMatchers("/").permitAll()
+				.requestMatchers("/error").permitAll()
 				.requestMatchers("/books").permitAll()
 				.requestMatchers("/reviews").permitAll()
 				.requestMatchers("/bookReviews/*").permitAll()
-				.requestMatchers("/reviewform").permitAll()
+				.requestMatchers("/reviewform/**").permitAll()
+				.requestMatchers("/saveReview").permitAll()
 				.requestMatchers("/css/**", "/images/**", "/js/**").permitAll()
 				.anyRequest().authenticated())
 				.httpBasic(Customizer.withDefaults())

@@ -76,7 +76,8 @@ div {
 }
 
 a.button,
-input[type=submit] {
+input[type=submit],
+input[type=button] {					 
 	display: inline-block;
 	box-sizing: border-box;
 	background-color: #4e6159;
@@ -101,4 +102,18 @@ input[type=submit]:hover {
 input[type=submit]:disabled {
 	background-color: #26352f;
 	text-decoration: line-through;
+}
+
+input[type="text"],
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.5rem;
+	margin: 0.5rem 0 1rem 0;
+	font-family: inherit;
+	font-size: 1rem;
+}
+
+* {
+	box-sizing: border-box;
 }

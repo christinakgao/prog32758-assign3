@@ -27,7 +27,12 @@ public class ReviewService {
 		return reviewRepository.findById(id);
 	}
 	
+	public List<Review> getReviewsByBookId(int bookId) {
+		return reviewRepository.findByBookId(bookId);
+	}
+	
 	public void deleteReview(int id) {
 		reviewRepository.deleteById(id);
 	}
+	
 }
