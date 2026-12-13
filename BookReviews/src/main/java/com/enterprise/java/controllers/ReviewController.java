@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.enterprise.java.services.BookService;
 import com.enterprise.java.services.ReviewService;
-
+import com.enterprise.java.models.Book;
 import com.enterprise.java.models.Review;
 
 @Controller
@@ -47,10 +47,10 @@ public class ReviewController {
 		return "redirect:/books";
 	}
 	
-	@GetMapping("/showReviews/{bookId}")
-	public String showReviews(@PathVariable int bookId, Model model) {
-		model.addAttribute("reviews", reviewSer.getReviewsByBookId(bookId));
-		return "reviews";
+	@RequestMapping("/reviews/{id}")
+	@ResponseBody
+	public List<Review> getReviews(@PathVariable int id) {
+		return reviewSer.getReviewsByBookId(id);
 	}
 	
 	// TO VERIFY REVIEWS HAVE BEEN INSERTED INTO THE TABLE VIA API
@@ -59,5 +59,6 @@ public class ReviewController {
 	public List<Review> getAllReviewsJson() {
 		return reviewSer.getAllReviews();
 	}
+	
 	
 }

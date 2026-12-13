@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8">
 		<title>Assignment 3 - All Reviews</title>
@@ -18,9 +18,8 @@
 		<main>
 			<form method="POST" th:action="@{/saveReview}" th:object="${review}">
 				<h2><strong>Review for:</strong></h2>
-				<p th:text=" ${book.title}"> </p>
-				<i>by</i>
-				<small><p th:text=" ${book.authors}"> </p></small>
+				<p><div th:text="${book.title}"></div>
+				<div th:text="${book.authors}"></div></p>
 				
 				<label for="name">Review:</label>
 				<br>
@@ -36,7 +35,6 @@
 			
 			
 		</main>
-		<div th:replace="~{reviews :: reviewList(${reviews})}"></div>
 		<footer>
             <address>&copy; 2026 Group 1 - Alan, Nicholas, Ke Xin (Christina)</address>
         </footer>

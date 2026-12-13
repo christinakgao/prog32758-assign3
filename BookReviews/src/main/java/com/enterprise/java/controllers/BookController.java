@@ -1,8 +1,5 @@
 package com.enterprise.java.controllers;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,12 +10,16 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.enterprise.java.models.Book;
 import com.enterprise.java.services.BookService;
+import com.enterprise.java.services.ReviewService;
 
 @Controller
 public class BookController {
 	
 	@Autowired
 	private BookService bookSer;
+	
+	@Autowired
+	private ReviewService reviewSer;
 	
 	@RequestMapping("/books")
 	public String getAllBooks(Model model) {
@@ -28,7 +29,7 @@ public class BookController {
 	
 	@RequestMapping("/books/{id}")
 	@ResponseBody
-	public Book getBook(@PathVariable int id) {
+	public Book getBook(@PathVariable int id, Model model) {
 		return bookSer.getBook(id).orElse(null);
 	}
 	

@@ -10,3 +10,9 @@ INSERT INTO Book(title, authors) VALUES
 	('The Handmaids Tale', 'Margaret Atwood'),
 	('Lord of the Flies', 'William Golding'),
 	('How to Kill a Monster', 'R. L. Stein');
+	
+	
+INSERT INTO Review(book_id, review) VALUES
+	(1, 'Riveting!'),
+	(2, 'This book changed my life...'),
+	(3, 'Got hooked on the TV show and decided to read the books too.');

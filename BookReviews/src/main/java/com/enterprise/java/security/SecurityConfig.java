@@ -44,9 +44,8 @@ public class SecurityConfig {
 				.requestMatchers("/showReviews/**").permitAll() //Testing reviews by bookId
 				.requestMatchers("/").permitAll()
 				.requestMatchers("/error").permitAll()
-				.requestMatchers("/books").permitAll()
-				.requestMatchers("/reviews").permitAll()
-				.requestMatchers("/bookReviews/*").permitAll()
+				.requestMatchers("/books/**").permitAll()
+				.requestMatchers("/reviews/**").permitAll()
 				.requestMatchers("/reviewform/**").permitAll()
 				.requestMatchers("/saveReview").permitAll()
 				.requestMatchers("/css/**", "/images/**", "/js/**").permitAll()
