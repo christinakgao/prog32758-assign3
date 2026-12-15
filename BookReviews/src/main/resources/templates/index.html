@@ -10,14 +10,13 @@
 	<body>
 		<header>
 			<h1>Group Project - Book Reviews</h1>
-			<nav>
-				<a th:href="@{/books}">View All Books</a>
-				<a th:href="@{/login}">Login</a>
-			</nav>
 		</header>
 		
 		<main>
 			<p>Welcome to Group 1's Book Reviews!</p>
+			<img src="/images/cat-books.jpg" alt="Cat asleep on book">
+			<div><a th:href="@{/books}" class="button">View All Books</a>
+			<a th:href="@{/login}" class="button">Login</a></div>
 			<p>Please navigate using the links above to the desired page.</p>
 		</main>
 		

@@ -15,4 +15,6 @@ INSERT INTO Book(title, authors) VALUES
 INSERT INTO Review(book_id, review) VALUES
 	(1, 'Riveting!'),
 	(2, 'This book changed my life...'),
-	(3, 'Got hooked on the TV show and decided to read the books too.');
+	(3, 'Got hooked on the TV show and decided to read the books too.'),
+	(2, 'What a fantastic journey!'),
+	(11, 'Such a nostalgic book... Definitely scared me when I was younger...');

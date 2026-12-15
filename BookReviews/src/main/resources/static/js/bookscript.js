@@ -21,7 +21,7 @@ function showBook(bookdata) {
 }
 
 function showReview(reviews) {
-	var reviewdetails = "<br>Reviews: ";
+	var reviewdetails = "Reviews: ";
 	if (reviews && reviews.length > 0) {
 		reviewdetails += "<ul>";
 		reviews.forEach(function(review) {
