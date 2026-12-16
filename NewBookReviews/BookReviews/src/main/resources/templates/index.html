@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Assignment 3 - Homepage</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Group 1 - Alan, Nicholas, Ke Xin (Christina)">
+        <link rel="stylesheet" href="/css/main.css">
+	</head>
+	<body>
+		<header>
+			<h1>Group Project - Book Reviews</h1>
+		</header>
+		
+		<main>
+			<p>Welcome to Group 1's Book Reviews!</p>
+			<img src="/images/cat-books.jpg"
+			    onmouseover="this.src='/images/IMG_0738.JPG'"
+			    onmouseout="this.src='/images/cat-books.jpg'"
+			    alt="hover image"
+			    width="407x">
+			<div><a th:href="@{/books}" class="button">View All Books</a>
+			<a th:href="@{/login}" class="button">Login</a>
+			<a th:href="@{/logout}"class="button">Logout</a></div>
+			<p>Please navigate using the links above to the desired page.</p>
+		</main>
+		
+		<footer>
+            <address>&copy; 2026 Group 1 - Alan, Nicholas, Ke Xin (Christina)</address>
+        </footer>
+	</body>
+</html>

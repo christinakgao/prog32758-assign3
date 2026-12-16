@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Assignment 3 - All Books</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Group 1 - Alan, Nicholas, Ke Xin (Christina)">
+        <link rel="stylesheet" href="/css/main.css">
+        <script th:src="@{/js/bookscript.js}"></script>
+	</head>
+	<body>
+		<header>
+			<h1>Books</h1>
+			<nav>
+				<a th:href="@{/}" class="button">Home Page</a>
+				<a th:href="@{/login}" class="button">Login Page</a>
+			</nav>
+		</header>
+		
+		<main>
+			<h2>List of All Books</h2>
+			<div th:if="${books.isEmpty()}">No books found.</div>
+			<div>
+				<a th:href="@{/addBook}">Add Book</a>
+			</div>
+			<ul>
+				<li th:each="b:${books}">
+					<a href="#"
+						th:onclick="'getBook('+${b.id}+')'"
+						th:text="${b.title}"></a>
+					(<a th:href="@{'/reviewform/' + ${b.id}}">Add a Review</a>)
+				</li>
+			</ul>
+			
+			<hr>
+			<div id="bookdetails"></div>
+			<div id="reviewlist"></div>
+		</main>
+		
+		<footer>
+            <address>&copy; 2026 Group 1 - Alan, Nicholas, Ke Xin (Christina)</address>
+        </footer>
+	</body>
+</html>

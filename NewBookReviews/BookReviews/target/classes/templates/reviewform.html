@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Assignment 3 - All Reviews</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Group 1 - Alan, Nicholas, Ke Xin (Christina)">
+        <link rel="stylesheet" href="/css/main.css">
+	</head>
+	<body>
+		<header>
+			<h1>New Review Submission</h1>
+			<nav>
+				<a th:href="@{/books}">View All Books</a>
+				<a th:href="@{/login}">Login</a>
+			</nav>
+		</header>
+		<main>
+			<form method="POST" th:action="@{/saveReview}" th:object="${review}">
+				<h2><strong>Review for:</strong></h2>
+				<p><div th:text="${book.title}"></div>
+				<div th:text="${book.authors}"></div></p>
+				
+				<label for="name">Review:</label>
+				<br>
+				<input type="text" id="review" th:field="*{review}"/>
+				<br>
+				
+				<input type="hidden" th:field="*{id}"/>
+				<input type="hidden" th:field="*{bookId}"/>
+				
+				<input type="submit" value="Save"/>
+				<input type="button" value="Cancel" onclick="window.location.href='/'" />
+			</form>
+			
+			
+		</main>
+		<footer>
+            <address>&copy; 2026 Group 1 - Alan, Nicholas, Ke Xin (Christina)</address>
+        </footer>
+	</body>
+</html>
